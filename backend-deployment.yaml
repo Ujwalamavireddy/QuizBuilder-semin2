@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: quiz-backend
+spec:
+ replicas: 2
+ selector:
+   matchLabels:
+     app: quiz-backend
+ template:
+   metadata:
+     labels:
+       app: quiz-backend
+   spec:
+     containers:
+     - name: quiz-backend
+       image: ujwalamavireddy/quiz-backend:v1
+       ports:
+       - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+ name: quiz-backend-service
+spec:
+ type: ClusterIP
+ selector:
+   app: quiz-backend
+ ports:
+ - port: 5000
+   targetPort: 5000
